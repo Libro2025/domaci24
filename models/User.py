@@ -1,32 +1,34 @@
 class User:
 
-    def get_name(self):
+    def __init__(self):
+        self.__name = None
+        self.__age = None
+
+    @property
+    def name(self):
         return self.__name
 
+    @name.setter
+    def name(self, new_name):
+        split_name = new_name.split()
 
-    def set_name(self, name):
-        if len(name) < 5:
-            raise ValueError('Character of name must be lees than 4 characters!')
+        if len(split_name) < 2:
+            raise ValueError("Add first name and last name (in this order)")
 
-        self.__name = name
+        self.__name = new_name
 
-
-    def get_age(self):
+    @property
+    def age(self):
         return self.__age
 
-
-    def set_age(self, age):
+    @age.setter
+    def age(self, age):
         if age < 18:
             raise ValueError('Person must be 18 year old or older!')
 
         self.__age = age
 
 
-
 matija = User()
-matija.set_age(19)
-print(matija.get_age())
-
-
-
-
+test = matija.name = "Matija Oreski Homes"
+print(test)

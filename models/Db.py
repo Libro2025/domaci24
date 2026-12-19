@@ -1,8 +1,10 @@
 import os
+
 import pymysql
 from dotenv import load_dotenv
 
 load_dotenv()
+
 
 class Db:
 
@@ -16,7 +18,5 @@ class Db:
             cursorclass=pymysql.cursors.DictCursor
         )
 
-
     def _get_connection(self):
         return self.__connection
-

@@ -1,5 +1,4 @@
 class Car:
-
     allowed_brands = ['Opel', 'Suzuki', 'BMW']
 
     allowed_models = {
