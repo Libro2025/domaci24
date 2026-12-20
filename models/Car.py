@@ -2,9 +2,19 @@ class Car:
     allowed_brands = ['Opel', 'Suzuki', 'BMW']
 
     allowed_models = {
-        'Opel': {"Opel Corsa", "Opel Astra", "Opel Mokka"},
-        'Suzuki': {"Swift", "Vitara"},
-        'BMW': {"M3", "GLK"}
+        "Opel": [
+            {"model": "Opel Corsa", "production_year": 2019, "power": 75,  "rented": False, "rented_until": None},
+            {"model": "Opel Astra", "production_year": 2021, "power": 130, "rented": True, "rented_until": None},
+            {"model": "Opel Mokka", "production_year": 2017, "power": 140, "rented": True, "rented_until": None}
+        ],
+        "Suzuki": [
+            {"model": "Swift",  "production_year": 2020, "power": 90,  "rented": False, "rented_until": None},
+            {"model": "Vitara", "production_year": 2018, "power": 120, "rented": False, "rented_until": None}
+        ],
+        "BMW": [
+            {"model": "BMW M3",  "production_year": 2022, "power": 480, "rented": False, "rented_until": None},
+            {"model": "BMW GLK", "production_year": 2014, "power": 170, "rented": False, "rented_until": None}
+        ]
     }
 
     def __init__(self):

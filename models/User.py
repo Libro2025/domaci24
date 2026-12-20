@@ -1,5 +1,7 @@
 class User:
 
+    users = []
+
     def __init__(self):
         self.__name = None
         self.__age = None
@@ -28,7 +30,11 @@ class User:
 
         self.__age = age
 
+    def validate_create_new_user(self):
+        if self.__name is None or self.__age is None:
+            ValueError('Please set Name or Age of the User')
 
-matija = User()
-test = matija.name = "Matija Oreski Homes"
-print(test)
+        User.users.append([self.__name, self.__age])
+        return User.users
+
+
