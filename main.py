@@ -2,6 +2,8 @@ from models.Car import Car
 from models.User import User
 from models.Db import Db
 
+db = Db()
+
 print('You can choose from some of the options listed below.')
 print('(Option 1) -> Add new Customer\n'
       '(Option 2) -> Show all Customers\n'
@@ -18,9 +20,19 @@ while option is None:
 
     if option == 1:
         new_user = User()
-        new_user.name = input('Enter name of the user: ')
-        new_user.age = int(input('Enter age of the user: '))
+        first_name = user_name = new_user.get_first_name = input('Enter first name of the user: ')
+        last_name = user_age = new_user.get_last_name = input('Enter last name of the user: ')
+        age = new_user.age = int(input('Enter age of the user: '))
         new_user.validate_create_new_user()
+
+        cursor = db.get_connection().cursor()
+        cursor.execute(
+            "INSERT INTO users (first_name, last_name, age) VALUES (%s, %s, %s)",
+            (new_user.get_first_name, new_user.get_first_name, new_user.age)
+        )
+        db.get_connection().commit()
+        db.get_connection().close()
+
         print(f'New user created! -> ')
         option = None
     elif option == 2:

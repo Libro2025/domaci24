@@ -18,5 +18,5 @@ class Db:
             cursorclass=pymysql.cursors.DictCursor
         )
 
-    def _get_connection(self):
+    def get_connection(self):
         return self.__connection
