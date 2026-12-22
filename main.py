@@ -8,15 +8,17 @@ print('You can choose from some of the options listed below.')
 print('(Option 1) -> Add new Customer\n'
       '(Option 2) -> Show all Customers\n'
       '(Option 3) -> Show available Cars\n'
-      '(Option 4) -> Show rented Cars:')
+      '(Option 4) -> Show rented Cars\n'
+      '(Option 0) -> Exit')
 
-allowed_options = [1, 2, 3, 4]
+allowed_options = [0, 1, 2, 3, 4]
 option = None
 
 while option is None:
-    option = int(input('Choose one of those 4 options: '))
-    while option not in allowed_options:
-        option = int(input('Choose again! Allowed options are [1, 2, 3 or 4]: '))
+    option = input('Choose one of those options: ')
+    while not option.isdigit() or int(option) not in allowed_options:
+        option = input('Choose again! Allowed options are [0, 1, 2, 3 or 4]: ')
+    option = int(option)
 
     if option == 1:
         new_user = User()
@@ -31,18 +33,29 @@ while option is None:
             (new_user.get_first_name, new_user.get_first_name, new_user.age)
         )
         db.get_connection().commit()
-        db.get_connection().close()
 
-        print(f'New user created! -> ')
+        print(f'New user created! -> {new_user.get_first_name} {new_user.get_last_name}')
         option = None
+
     elif option == 2:
-        print(User.users)
+        cursor = db.get_connection().cursor()
+        cursor.execute("SELECT * FROM users")
+        for user in cursor.fetchall():
+            print(user['first_name'], user['last_name'], user['age'])
         option = None
-    elif option == 3 or option == 4:
 
-        for brands in Car.allowed_models:
-            for car in Car.allowed_models[brands]:
-                if not car['rented'] and option == 3:
-                    print(car['model'])
-                elif car['rented'] and option == 4:
-                    print(car['model'])
+
+    elif option == 3 or option == 4:
+        cursor = db.get_connection().cursor()
+        cursor.execute("SELECT model, rented_until FROM cars WHERE rented = %s", (option == 4,))
+        for car in cursor.fetchall():
+            if option == 4:
+                print(car['model'], '-> rented until', car['rented_until'])
+            else:
+                print(car['model'])
+        option = None
+
+    elif option == 0:
+        print('Bye!')
+
+db.get_connection().close()
