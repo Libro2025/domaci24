@@ -1,4 +1,4 @@
-from models.Car import Car
+from datetime import date, datetime, timedelta
 from models.User import User
 from models.Db import Db
 
@@ -45,12 +45,18 @@ while option is None:
         option = None
 
 
+
     elif option == 3 or option == 4:
         cursor = db.get_connection().cursor()
         cursor.execute("SELECT model, rented_until FROM cars WHERE rented = %s", (option == 4,))
+
         for car in cursor.fetchall():
             if option == 4:
                 print(car['model'], '-> rented until', car['rented_until'])
+                if car['rented_until'] == date.today():
+                    end = datetime.combine(car['rented_until'] + timedelta(days=1), datetime.min.time())
+                    hours_left = int((end - datetime.now()).total_seconds() // 3600)
+                    print(f'Last day! {hours_left} hours left.')
             else:
                 print(car['model'])
         option = None
